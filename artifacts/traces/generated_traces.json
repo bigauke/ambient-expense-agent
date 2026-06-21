@@ -1,0 +1,195 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "auto_approval_clean",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "{\"data\": {\"amount\": 45.0, \"submitter\": \"alice@company.com\", \"category\": \"software\", \"description\": \"IDE License\", \"date\": \"2026-06-06\"}}"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "{\"status\": \"approved\", \"amount\": 45.0, \"submitter\": \"alice@company.com\", \"category\": \"software\", \"description\": \"IDE License\", \"date\": \"2026-06-06\"}"
+              }
+            ]
+          }
+        }
+      ],
+      "agent_data": {
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "user",
+                "content": {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "{\"data\": {\"amount\": 45.0, \"submitter\": \"alice@company.com\", \"category\": \"software\", \"description\": \"IDE License\", \"date\": \"2026-06-06\"}}"
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "expense_processor",
+                "content": {
+                  "role": "model",
+                  "parts": [
+                    {
+                      "text": "{\"amount\": 45.0, \"submitter\": \"alice@company.com\", \"category\": \"software\", \"description\": \"IDE License\", \"date\": \"2026-06-06\"}"
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "expense_processor",
+                "content": {
+                  "role": "model",
+                  "parts": [
+                    {
+                      "text": "{\"amount\": 45.0, \"submitter\": \"alice@company.com\", \"category\": \"software\", \"description\": \"IDE License\", \"date\": \"2026-06-06\"}"
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "expense_processor",
+                "content": {
+                  "role": "model",
+                  "parts": [
+                    {
+                      "text": "{\"amount\": 45.0, \"submitter\": \"alice@company.com\", \"category\": \"software\", \"description\": \"IDE License\", \"date\": \"2026-06-06\"}"
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "expense_processor",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Expense auto-approved: $45.00 from alice@company.com"
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "expense_processor",
+                "content": {
+                  "role": "model",
+                  "parts": [
+                    {
+                      "text": "{\"status\": \"approved\", \"amount\": 45.0, \"submitter\": \"alice@company.com\", \"category\": \"software\", \"description\": \"IDE License\", \"date\": \"2026-06-06\"}"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "agents": {
+          "expense_processor": {
+            "name": "expense_processor",
+            "description": "Processes expenses"
+          }
+        }
+      }
+    },
+    {
+      "eval_case_id": "manual_approval_clean",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "{\"data\": {\"amount\": 150.0, \"submitter\": \"bob@company.com\", \"category\": \"travel\", \"description\": \"Flight Ticket\", \"date\": \"2026-06-06\"}}"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "{\"status\": \"approved\", \"message\": \"$150.00 expense from bob@company.com has been approved. \\\"Flight Ticket\\\" (travel) on 2026-06-06. The expense has been logged and will be processed for reimbursement.\"}"
+              }
+            ]
+          }
+        }
+      ],
+      "agent_data": {
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "user",
+                "content": {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "{\"data\": {\"amount\": 150.0, \"submitter\": \"bob@company.com\", \"category\": \"travel\", \"description\": \"Flight Ticket\", \"date\": \"2026-06-06\"}}"
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "expense_processor",
+                "content": {
+                  "role": "model",
+                  "parts": [
+                    {
+                      "text": "{\"amount\": 150.0, \"submitter\": \"bob@company.com\", \"category\": \"travel\", \"description\": \"Flight Ticket\", \"date\": \"2026-06-06\"}"
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "expense_processor",
+                "content": {
+                  "role": "model",
+                  "parts": [
+                    {
+                      "text": "{\"amount\": 150.0, \"submitter\": \"bob@company.com\", \"category\": \"travel\", \"description\": \"Flight Ticket\", \"date\": \"2026-06-06\"}"
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "expense_processor",
+                "content": {
+                  "role": "model",
+                  "parts": [
+                    {
+                      "text": "{\"amount\": 150.0, \"submitter\": \"bob@company.com\", \"category\": \"travel\", \"description\": \"Flight Ticket\", \"date\": \"2026-06-06\"}"
+                    }
+                  ]
+                }
+              },
+              {
+                "author": "review_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "nm6oagsb",
+                        "args": {
+                          "risk_summary": "Expense is over the $100 threshold for review. The description is generic and does not provide specific flight details for verification.",
+                          "amount": 150,
+                          "submitter": "bob@company.com",
+                          "category": "travel"
+                        },
+                        "name": "emit_expense_alert"
+                      },
+                      "thought_signature": 
